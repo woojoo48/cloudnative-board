@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-backend
+  namespace: board
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: board-backend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: board-backend
+    spec:
+      containers:
+      - name: backend
+        image: __DOCKERHUB_USER__/board-backend:init
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 5000
+        env:
+        - name: DB_HOST
+          value: postgres
+        - name: DB_NAME
+          value: board
+        - name: DB_USER
+          value: board
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: board-db
+              key: password
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          initialDelaySeconds: 60
+          periodSeconds: 20
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: board-backend
+  namespace: board
+  labels:
+    app.kubernetes.io/name: board-backend
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: board-backend
+  ports:
+  - name: http
+    port: 5000
+    targetPort: http
