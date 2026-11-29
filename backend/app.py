@@ -28,7 +28,8 @@ DB = {
 }
 
 app = Flask(__name__)
-metrics = PrometheusMetrics(app)
+# group_by="url_rule": /api/posts/1, /api/posts/2 ... 를 /api/posts/<int:post_id> 하나로 묶어 수집
+metrics = PrometheusMetrics(app, group_by="url_rule")
 metrics.info("board_backend_info", "Board backend", version=APP_VERSION)
 
 
