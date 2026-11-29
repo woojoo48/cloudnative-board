@@ -1,0 +1,47 @@
+# kube-prometheus-stack 54.0.1 추가 설정
+# 강의(12주차) my-values.yaml 변경 사항 + 저사양 VM(3~4GB)용 축소 설정
+#
+# 설치 (강의 방식: 차트를 받아 my-values.yaml을 만든 뒤 이 파일을 함께 적용):
+#   helm install --namespace mymonitoring --generate-name prometheus-community/kube-prometheus-stack \
+#     --version 54.0.1 -f my-values.yaml -f kube-prometheus-stack-values.yaml
+
+# ---- 강의와 같은 설정 ----
+prometheus:
+  service:
+    type: NodePort          # 강의: ClusterIP -> NodePort
+    nodePort: 30090         # 강의 화면의 30090
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false   # 강의: true -> false (다른 네임스페이스 ServiceMonitor 수집)
+    podMonitorSelectorNilUsesHelmValues: false
+    retention: 10d          # 강의 기본값
+    retentionSize: "1GiB"   # 강의: 최대 1GiB
+    scrapeInterval: 30s     # (축소) 기본 30s 명시
+
+grafana:
+  service:
+    type: NodePort          # 강의: ClusterIP -> NodePort
+    nodePort: 30300         # (추가) 포트포워딩용으로 고정
+  persistence:
+    enabled: false          # 강의와 같음
+
+# ---- 저사양 VM용 축소 (강의와 다른 점) ----
+alertmanager:
+  enabled: false            # 알림 기능은 시연 범위 밖
+defaultRules:
+  create: false
+prometheusOperator:
+  admissionWebhooks:        # 인증서 생성 Job·이미지 생략 (느린 VM에서 자주 실패)
+    enabled: false
+    patch:
+      enabled: false
+  tls:
+    enabled: false
+# kubeadm은 이 구성요소들을 127.0.0.1에만 열어 두어 어차피 수집 실패(DOWN)한다
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
