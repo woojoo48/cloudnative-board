@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: woojoo0408/board-backend:2a39621
+        image: woojoo0408/board-backend:32165f3
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
