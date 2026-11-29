@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: __DOCKERHUB_USER__/board-backend:init
+        image: woojoo0408/board-backend:2a39621
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
