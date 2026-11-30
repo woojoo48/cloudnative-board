@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: woojoo0408/board-frontend:ba679fb
+        image: woojoo0408/board-frontend:14deffa
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
