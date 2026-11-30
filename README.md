@@ -12,7 +12,6 @@
 | 외부 노출 | ingress-nginx | Ingress `board-ingress` (`/api` → 백엔드, `/` → 프론트엔드) |
 | CI | GitHub Actions | main push 시 이미지 빌드·push, 매니페스트 태그 갱신 |
 | CD | ArgoCD | `k8s/app` 감시, 자동 Sync |
-| 모니터링 | Prometheus + Grafana | 백엔드 `/metrics` 수집 |
 
 ## API
 

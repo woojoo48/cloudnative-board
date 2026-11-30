@@ -7,7 +7,6 @@ API
   PUT    /api/posts/<id>     글 수정   {"title", "content"}
   DELETE /api/posts/<id>     글 삭제
   GET    /api/health         상태 확인 (버전 포함)
-  GET    /metrics            Prometheus 지표 (prometheus-flask-exporter)
 """
 import os
 import time
@@ -15,7 +14,6 @@ import time
 import psycopg2
 import psycopg2.extras
 from flask import Flask, jsonify, request
-from prometheus_flask_exporter import PrometheusMetrics
 
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
 
@@ -28,9 +26,6 @@ DB = {
 }
 
 app = Flask(__name__)
-# group_by="url_rule": /api/posts/1, /api/posts/2 ... 를 /api/posts/<int:post_id> 하나로 묶어 수집
-metrics = PrometheusMetrics(app, group_by="url_rule")
-metrics.info("board_backend_info", "Board backend", version=APP_VERSION)
 
 
 def run(sql, params=(), fetch=None):

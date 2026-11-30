@@ -13,5 +13,5 @@ ENV APP_VERSION=${APP_VERSION}
 
 EXPOSE 5000
 
-# worker 1개 + 스레드 4개: Prometheus 지표가 worker별로 갈라지지 않게 한다
+# worker 1개 + 스레드 4개: 작은 VM(3GB)에서 메모리를 아낀다
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--access-logfile", "-", "app:app"]
