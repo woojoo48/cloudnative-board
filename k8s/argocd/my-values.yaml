@@ -1,6 +1,7 @@
 # ArgoCD (argo/argo-cd 차트 5.51.1) 설치 값 — 강의 11주차 방식 + VM 메모리 절약
 # 설치: helm install --generate-name argo/argo-cd --version 5.51.1 -n myargocd --create-namespace -f my-values.yaml
-# 접속: 서버 svc LoadBalancer(MetalLB) → 호스트 127.0.0.1:2001 포트포워딩
+# 접속: 서버 svc LoadBalancer(MetalLB, 10.0.2.21) → 호스트 https://127.0.0.1:2001 포트포워딩 (강의와 같이 HTTPS)
+# 저장소 연결·앱 생성은 강의처럼 ArgoCD UI에서 한다 (CONNECT REPO, NEW APP, SYNC POLICY Manual)
 # 초기 비밀번호: kubectl -n myargocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d
 
 # 쓰지 않는 구성요소는 끈다 (단일 노드 VM 메모리 절약)
@@ -12,8 +13,6 @@ applicationSet:
   enabled: false   # replicas: 0 은 차트가 기본값 1로 바꿔서 enabled로 끈다
 
 configs:
-  params:
-    server.insecure: true          # HTTP로 접속 (TLS 없이)
   cm:
     timeout.reconciliation: 30s    # Git 변경 확인 주기 (기본 180s → 시연용으로 30s)
 

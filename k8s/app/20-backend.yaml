@@ -21,12 +21,15 @@ spec:
         - name: http
           containerPort: 5000
         env:
+        # DB: 강의 10주차처럼 노드(myserver01)에 직접 설치한 PostgreSQL에 접속
         - name: DB_HOST
-          value: postgres
+          value: "10.0.2.4"
+        - name: DB_PORT
+          value: "5432"
         - name: DB_NAME
-          value: board
+          value: postgres
         - name: DB_USER
-          value: board
+          value: postgres
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
